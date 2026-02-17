@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ui/ScrollToTop';
+import PageTransition from './components/ui/PageTransition';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import About from './pages/About';
@@ -13,19 +14,39 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route index element={
+            <PageTransition>
+              <Home />
+            </PageTransition>
+          } />
         </Route>
         <Route path="/about" element={<Layout />}>
-          <Route index element={<About />} />
+          <Route index element={
+            <PageTransition>
+              <About />
+            </PageTransition>
+          } />
         </Route>
         <Route path="/services" element={<Layout />}>
-          <Route index element={<Services />} />
+          <Route index element={
+            <PageTransition>
+              <Services />
+            </PageTransition>
+          } />
         </Route>
         <Route path="/docs" element={<Layout />}>
-          <Route index element={<Docs />} />
+          <Route index element={
+            <PageTransition>
+              <Docs />
+            </PageTransition>
+          } />
         </Route>
         <Route path="/contact" element={<Layout />}>
-          <Route index element={<Contact />} />
+          <Route index element={
+            <PageTransition>
+              <Contact />
+            </PageTransition>
+          } />
         </Route>
         {/* Catch-all route for any undefined paths */}
         <Route path="*" element={<Navigate to="/" replace />} />

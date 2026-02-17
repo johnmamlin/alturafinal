@@ -338,12 +338,12 @@ const Contact = () => {
             </div>
             <span className="text-slate-400 text-xs group-hover:text-slate-300">Email Us</span>
           </a>
-          <div className="flex flex-col items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800">
-            <div className="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center mb-2">
+          <a href="tel:+254700000000" className="flex flex-col items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-cyan-500/30 hover:bg-slate-900 transition-all group">
+            <div className="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center mb-2 group-hover:bg-cyan-500/20 transition-colors">
               <Phone className="w-5 h-5 text-cyan-400" />
             </div>
-            <span className="text-slate-400 text-xs">Call Us</span>
-          </div>
+            <span className="text-slate-400 text-xs group-hover:text-slate-300">Call Us</span>
+          </a>
           <div className="flex flex-col items-center p-4 bg-slate-900/50 rounded-xl border border-slate-800">
             <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center mb-2">
               <MapPin className="w-5 h-5 text-teal-400" />

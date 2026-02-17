@@ -75,7 +75,14 @@ const Layout = () => {
     };
 
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    
+    // Cleanup timeout on unmount
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      if (dropdownTimeoutRef.current) {
+        clearTimeout(dropdownTimeoutRef.current);
+      }
+    };
   }, []);
 
   const handleDropdownItemClick = (e) => {
@@ -180,10 +187,10 @@ const Layout = () => {
             >
               <Link
                 to={item.href}
-                className={`relative transition-all duration-300 min-h-[48px] flex items-center ${
+                className={`relative transition-all duration-300 ease-out min-h-[48px] flex items-center ${
                   location.pathname === item.href
                     ? 'text-white'
-                    : 'text-gray-400 hover:text-white'
+                    : 'text-gray-400 hover:text-white hover:scale-105'
                 }`}
               >
                 {item.label}
@@ -201,7 +208,7 @@ const Layout = () => {
         <div className="hidden sm:block">
           <Link
             to="/contact"
-            className="group relative px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-[12px] font-medium text-white rounded-full transition-all duration-300 hover:scale-95 hover:shadow-[0_0_15px_rgba(96,165,250,0.5)]"
+            className="group relative px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-[12px] font-medium text-white rounded-full transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_0_20px_rgba(96,165,250,0.6)] active:scale-95"
           >
             <span className="relative z-10">Get in Touch</span>
             <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
@@ -211,7 +218,7 @@ const Layout = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="sm:hidden p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center"
+          className="sm:hidden p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 ease-out hover:scale-110 active:scale-95 min-h-[48px] min-w-[48px] flex items-center justify-center"
         >
           <div className="relative w-5 h-5 flex items-center justify-center">
             <motion.div
