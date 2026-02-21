@@ -1,0 +1,1 @@
+{"watch": ["server-secure.js", ".env"], "ext": "js,json,env", "ignore": ["node_modules"], "delay": "1000"}
